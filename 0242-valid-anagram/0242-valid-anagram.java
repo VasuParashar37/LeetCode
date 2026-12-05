@@ -10,7 +10,6 @@ class Solution {
                 map.put(t.charAt(i), map.get(t.charAt(i))-1);
                 if(map.get(t.charAt(i))<1)map.remove(t.charAt(i));
             }
-            // else return false;
         }
         return map.size()==0;
     }
