@@ -1,24 +1,16 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        int i=0;int j=s.length()-1;
-        s = s.toLowerCase();
+        char[]arr=s.toCharArray();
+        int i=0; int j=arr.length-1;
         while(i<j){
-            char ch = s.charAt(i);
-            char chr = s.charAt(j);
-            while(i<j && !Character.isLetterOrDigit(ch)){
-                i++;
-                ch = s.charAt(i);
-            }
-            while(i<j && !Character.isLetterOrDigit(chr)){
-                j--;
-                chr = s.charAt(j);
-            }
-            if(ch == chr){
+            if(!Character.isLetterOrDigit(arr[i]))i++;
+            else if(!Character.isLetterOrDigit(arr[j]))j--;
+            else{
+                if(Character.toLowerCase(arr[i])!=Character.toLowerCase(arr[j]))    
+                    return false;
                 i++;j--;
             }
-            else return false;
         }
-        return true;
+        return true; 
     }
 }
-// a man, a plan, a canal: panama
