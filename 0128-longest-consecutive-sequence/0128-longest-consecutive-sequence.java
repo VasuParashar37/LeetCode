@@ -4,18 +4,18 @@ class Solution {
         for(int i=0;i<nums.length;i++){
             set.add(nums[i]);
         }
-        int startSequence = 0;int length;int maxLength = 0;
+        int max = 0; int length=1; int start = -1;
         for(int i:set){
             if(!set.contains(i-1)){
-                startSequence = i;
-                length = 1;
-                while(set.contains(startSequence+1)){
+                length=1;
+                start = i;
+                while(set.contains(start+1)){
                     length++;
-                    startSequence = startSequence+1;
+                    start = start+1;
                 }
-                maxLength = Math.max(maxLength, length);
+                max = Math.max(length, max);
             }
         }
-        return maxLength;
+        return max;
     }
 }
