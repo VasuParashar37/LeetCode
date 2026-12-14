@@ -1,16 +1,17 @@
 class Solution {
     public int trap(int[] height) {
-        int[]left=new int[height.length];
-        int[]right=new int[height.length];
-        int leftMax=-1;int rightMax=-1;int ans=0;
-        for(int i=0;i<height.length;i++){
-            left[i]=Math.max(height[i], leftMax);
-            leftMax = left[i];
-            right[(height.length-1)-i] = Math.max(height[(height.length-1)-i], rightMax);
-            rightMax = right[(height.length-1)-i];
-        }
-        for(int i=0;i<height.length;i++){
-            ans=ans+(Math.min(left[i], right[i])-height[i]);
+        int i=0;int j=height.length-1;int leftMax=0;int rightMax=0;int ans=0;
+        while(i<j){
+            leftMax = Math.max(leftMax, height[i]);
+            rightMax = Math.max(height[j], rightMax);
+            if(height[i]<=height[j]){
+                ans+=Math.min(leftMax, rightMax)-height[i];
+                i++;
+            }
+            else{
+                ans+=Math.min(leftMax, rightMax)-height[j];
+                j--;
+            }
         }
         return ans;
     }
