@@ -1,27 +1,22 @@
 class Solution {
     public int characterReplacement(String s, int k) {
-        HashMap<Character, Integer> mpp = new HashMap<>();
+        Map<Character, Integer> count = new HashMap<>();
+        int left = 0, maxFreq = 0, result = 0;int right=0;
+        while(right<s.length()){
+            char c = s.charAt(right);
+            count.put(c, count.getOrDefault(c, 0) + 1);
+            maxFreq = Math.max(maxFreq, count.get(c));
 
-        int i = 0, j = 0;
-        int maxFreq = 0;
-        int maxLen = 0;
-
-        while (j < s.length()) {
-            char ch = s.charAt(j);
-            mpp.put(ch, mpp.getOrDefault(ch, 0) + 1);
-
-            maxFreq = Math.max(maxFreq, mpp.get(ch));
-
-            while ((j - i + 1) - maxFreq > k) {
-                char leftChar = s.charAt(i);
-                mpp.put(leftChar, mpp.get(leftChar) - 1);
-                i++;
+            // Window needs more than k replacements, so shrink it
+            if ((right - left + 1) - maxFreq > k) {
+                char leftChar = s.charAt(left);
+                count.put(leftChar, count.get(leftChar) - 1);
+                left++;
             }
-
-            maxLen = Math.max(maxLen, j - i + 1);
-            j++;
+            result = Math.max(result, right - left + 1);
+            right++;
         }
 
-        return maxLen;
+        return result;
     }
 }
