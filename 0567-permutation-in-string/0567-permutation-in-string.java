@@ -1,28 +1,27 @@
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
-        int n = s1.length();
-        int m = s2.length();
-        if (n > m) return false;
-        for (int i = 0; i <= m - n; i++) {
-            // Get substring of length n
-            String sub = s2.substring(i, i + n);
-            if (isPermutation(s1, sub)) {
-                return true;
+        if(s1.length()>s2.length())return false;
+        Map<Character, Integer>map=new HashMap<>();
+        char[]chr = s1.toCharArray();
+        for(char ch:chr)
+            map.put(ch, map.getOrDefault(ch,0)+1);
+        Map<Character, Integer>copy=new HashMap<>(map);
+        int i=0;int j=i+s1.length()-1;
+        while(j<s2.length()){
+            for(int k=i;k<=j;k++){
+                if(map.containsKey(s2.charAt(k))){
+                    map.put(s2.charAt(k),map.get(s2.charAt(k))-1);
+                    if(map.get(s2.charAt(k))==0)
+                        map.remove(s2.charAt(k));
+                }
             }
+            if(map.isEmpty())return true;
+            else{
+                map = new HashMap<>(copy);
+            }
+            i++;
+            j=i+s1.length()-1;
         }
         return false;
-    }
-    private boolean isPermutation(String a, String b) {
-        int[] freq = new int[26];
-        for (char c : a.toCharArray()) {
-            freq[c - 'a']++;
-        }
-        for (char c : b.toCharArray()) {
-            freq[c - 'a']--;
-        }
-        for (int count : freq) {
-            if (count != 0) return false;
-        }
-        return true;
     }
 }
