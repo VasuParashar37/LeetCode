@@ -4,10 +4,11 @@ class Solution {
         char[]chr=s.toCharArray();
         for(char ch:chr)
             map.put(ch, map.getOrDefault(ch,0)+1);
+        if(map.size()<=k)return 0;
         List<Integer>list=new ArrayList<>(map.values());
+        int toRemove = map.size()-k;
         Collections.sort(list);
         int count=0;
-        int toRemove = map.size()-k;
         for(int i=0;i<toRemove;i++){
             count=count+list.get(i);
         }
